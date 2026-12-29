@@ -2,12 +2,13 @@
 # Guards against committing from a repo's canonical clone while another session
 # has work in flight.
 #
-# Concurrent Claude sessions (dedicated environments, the claude-rc dashboard,
-# plain terminal sessions) share these working trees and each have their own
-# index only when they're in separate worktrees. Committing from the canonical
-# clone is how one session's staged work lands in another session's commit.
+# Concurrent sessions in the same checkout share a staging area. Give each
+# session its own worktree to keep staged changes separate.
 #
-# Install: cp scripts/pre-commit-worktree-guard .git/hooks/pre-commit
+# Install the guard at the root of a fresh canonical clone only if Git uses
+# the default hooks directory (core.hooksPath is unset). cp -n skips an
+# existing hook. If you already manage hooks, add the guard to that setup.
+#   cp -n scripts/pre-commit-worktree-guard .git/hooks/pre-commit
 # Bypass:  ALLOW_MAIN_TREE_COMMIT=1 git commit ...
 set -euo pipefail
 
