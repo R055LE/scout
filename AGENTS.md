@@ -80,6 +80,18 @@ The container runs as a fixed uid 10002 and the host data directory is created
 owned by it. That is what stops the bind mount leaving root-owned files nobody
 can clean up without sudo.
 
+## Working here
+
+Use a separate worktree for each concurrent session.
+
+Install the guard at the root of a fresh canonical clone only if Git uses
+the default hooks directory (`core.hooksPath` is unset). `cp -n` skips an
+existing hook. If you already manage hooks, add the guard to that setup.
+
+```bash
+cp -n scripts/pre-commit-worktree-guard .git/hooks/pre-commit
+```
+
 ## Claude Code specifics
 
 `CLAUDE.md` is a symlink to this file, per `R055LE/runbook` `decisions/0012`.
